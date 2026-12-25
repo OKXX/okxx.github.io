@@ -1,0 +1,344 @@
+#exhibits {
+  overflow: clip;
+}
+#exhibits section {
+  padding: clamp(90px, 11vh, 160px) var(--inset);
+  position: relative;
+  max-width: 2100px;
+  margin: auto;
+}
+.heading,
+.links,
+.arrows,
+.links a,
+footer,
+footer a,
+footer button,
+.lab-link,
+.reseed {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.heading {
+  gap: 2vw;
+  margin-bottom: clamp(45px, 5vw, 95px);
+}
+.heading .label {
+  color: var(--ice);
+  align-self: flex-start;
+  font-size: 14px;
+  margin-top: 1vw;
+}
+.heading:after {
+  content: '';
+  height: 1px;
+  background: var(--rule);
+  flex: 1;
+  margin-left: 2vw;
+}
+h2,
+h3 {
+  font-weight: 480;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(36px, 5.3vw, 104px);
+}
+h3 {
+  font-size: clamp(30px, 3.15vw, 64px);
+  margin-block: 20px;
+}
+:lang(zh-CN) :is(h2, h3) {
+  letter-spacing: 0;
+}
+#exhibits p {
+  font-size: clamp(16px, 1.22vw, 23px);
+  line-height: 1.75;
+  color: var(--muted);
+  max-width: 45ch;
+}
+#about {
+  background: radial-gradient(ellipse at 20% 65%, #0a1528, transparent 54%);
+}
+#about .essay {
+  margin-left: 20%;
+  width: 80%;
+}
+#about .essay p:first-child {
+  font-size: clamp(30px, 3.75vw, 76px);
+  color: var(--ink);
+  letter-spacing: -0.035em;
+  line-height: 1.27;
+}
+#about p + p {
+  margin-top: 45px;
+  margin-left: auto;
+}
+.spread,
+#studies article {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6vw;
+}
+#art,
+#studies canvas,
+#map,
+#light {
+  width: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background:
+    radial-gradient(ellipse, #142743, transparent 70%),
+    url(/dust.webp) center/cover;
+}
+#art {
+  aspect-ratio: 1.2;
+  overflow: hidden;
+  background-color: #070d17;
+  perspective: 900px;
+}
+#art img,
+#art canvas {
+  width: 100%;
+  position: absolute;
+  mix-blend-mode: screen;
+}
+#art img {
+  width: 111%;
+}
+#work small,
+#node small {
+  display: block;
+  color: var(--ice);
+  margin: 24px 0 12px;
+}
+.links {
+  gap: 30px;
+  margin-top: 38px;
+}
+.links a,
+.lab-link,
+.reseed {
+  font-size: 15px;
+  gap: 8px;
+}
+#exhibits :is(a, button):hover {
+  color: var(--ice);
+}
+.arrows {
+  margin-top: 60px;
+}
+#tech {
+  background: radial-gradient(ellipse at 30% 50%, #0c192c, transparent 60%);
+}
+#map {
+  height: clamp(390px, 34vw, 700px);
+}
+#map {
+  background: transparent;
+}
+#map:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(/dust.webp) center/cover;
+  mix-blend-mode: screen;
+  mask-image: radial-gradient(ellipse, black, transparent 73%);
+}
+#map svg {
+  width: 100%;
+  height: 100%;
+  stroke: #b2ceff49;
+  stroke-width: 0.18;
+}
+#map line.lit {
+  stroke: var(--ice);
+}
+#map button {
+  transform: translate(-50%, -50%);
+  position: absolute;
+  background: #08101e;
+  padding: 8px 12px;
+  font-size: clamp(13px, 1.2vw, 21px);
+  border-radius: 80px;
+  transition: color 0.4s;
+  white-space: nowrap;
+}
+#map button:before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  left: calc(50% - 3px);
+  top: -4px;
+  background: #7890b6;
+  border-radius: 50%;
+  box-shadow: 0 0 20px 5px #65a4ff8c;
+}
+#map button.lit:before {
+  background: white;
+}
+#map button[aria-pressed='true'] {
+  background: var(--ice);
+  box-shadow: 0 0 64px #4589ff75;
+  color: var(--bg) !important;
+}
+#node {
+  min-height: 300px;
+}
+#studies article {
+  padding-block: 48px;
+  scroll-margin-top: 60px;
+}
+#studies article:nth-child(even) canvas {
+  order: 1;
+}
+#studies article:nth-child(even) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.62fr);
+}
+#studies label {
+  display: block;
+  color: var(--ice);
+  margin-top: 30px;
+  font: 14px var(--mono);
+}
+#studies output {
+  float: right;
+}
+#studies input {
+  display: block;
+  width: 100%;
+  accent-color: var(--ice);
+  margin: 14px 0;
+  cursor: ew-resize;
+}
+.lab-link {
+  width: fit-content;
+  margin: auto;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+#beyond .spread {
+  grid-template-columns: 1fr 1fr;
+}
+#light {
+  color: var(--ice);
+  background: radial-gradient(ellipse, #15274c, transparent 68%);
+}
+#light svg {
+  width: 100%;
+}
+#interests button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+}
+#interests span {
+  font-size: clamp(24px, 2.7vw, 50px);
+  letter-spacing: -0.025em;
+  margin-right: 12px;
+}
+#interests p {
+  display: none;
+  font-size: 16px;
+}
+#interests button[aria-pressed='true'] {
+  color: var(--ink);
+}
+#interests button[aria-pressed='true'] p {
+  display: block;
+  margin-top: 12px;
+}
+#activity .spread {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+}
+#activity .pill {
+  width: fit-content;
+  margin-top: 26px;
+}
+#repositories {
+  min-height: 330px;
+}
+#repositories a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 66px;
+  border-bottom: 1px solid var(--rule);
+  font-size: clamp(16px, 1.5vw, 28px);
+  overflow-wrap: anywhere;
+}
+#repositories small {
+  margin-left: auto;
+}
+footer {
+  padding: 10vw var(--edge) 6vw;
+  gap: 2vw;
+  background:
+    radial-gradient(ellipse at 30% 150%, #152948, transparent 75%),
+    url(/dust.webp) center/cover;
+}
+footer .label {
+  margin-right: auto;
+}
+footer button,
+footer a {
+  font-size: 14px;
+}
+@media (max-width: 900px) {
+  .spread,
+  #studies article,
+  #studies article:nth-child(even),
+  #activity .spread,
+  #beyond .spread {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 30px;
+  }
+  #about .essay {
+    width: 100%;
+    margin: 0;
+  }
+  #studies article:nth-child(even) canvas {
+    order: 0;
+  }
+  #exhibits section {
+    padding-block: 86px 45px;
+  }
+  #exhibits p {
+    max-width: none;
+  }
+  #map {
+    height: 360px;
+  }
+  #map button {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+  #node {
+    min-height: 240px;
+  }
+  #art {
+    aspect-ratio: 1.4;
+  }
+  .arrows {
+    margin-top: 30px;
+  }
+  footer {
+    justify-content: space-between;
+    padding-block: 70px;
+  }
+  footer .label {
+    display: none;
+  }
+  #interests button {
+    padding: 16px 0;
+  }
+}
