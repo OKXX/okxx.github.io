@@ -50,3 +50,5 @@ document.addEventListener('keydown', (e) => {
 })
 import { sculpture } from './scene'
 sculpture()
+import { exhibits } from './exhibits'
+exhibits()
