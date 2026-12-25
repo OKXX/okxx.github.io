@@ -48,3 +48,5 @@ all('header a').forEach((a) => (a.onclick = () => setMenu(false)))
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') setMenu(false)
 })
+import { sculpture } from './scene'
+sculpture()
