@@ -1,13 +1,13 @@
 # 建立 Vite 架构与 OKXX 视觉系统
-状态: todo
+状态: doing
 优先级: 1
 详细: -
-认领: -
-分支: -
-工作区: -
+认领: codex / 2026-12-25
+分支: feat/okxx-foundation
+工作区: D:\project\okxx.github.io-okxx-foundation
 更新: 2026-12-25
 创建时间: 2026-12-25 12:59
-开始时间: -
+开始时间: 2026-12-25 13:00
 结束时间: -
 最早开始: -
 下次复查: -
