@@ -1,5 +1,6 @@
 export const profile = {
   name: 'OKXX',
+  api: 'https://api.github.com/users/okxx/repos?per_page=100&sort=pushed',
   github: 'https://github.com/okxx',
   title: 'Beyond the Code',
   tagline: 'Developer. Explorer. Creator.',
