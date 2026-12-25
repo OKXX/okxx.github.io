@@ -13,7 +13,7 @@ export function lab() {
         const work = works[i + 1]
         return `<article id="${id}"><canvas width="960" height="600" aria-label="${work.name}"></canvas>
  <div><small class="label">${work.stack}</small><h3>${work.name}</h3><p>${t(work.desc)}</p>
- <label>${t(label)} <output>${value}</output><input type="range" min="${min}" max="${max}" value="${value}" step="${step}"></label>
+ <label>${t(label)} <output>${value}</output><input type="range" aria-label="${t(label)}" min="${min}" max="${max}" value="${value}" step="${step}"></label>
  ${id === 'field' ? `<button class="reseed">${t(text.shift)} ${icon('right')}</button>` : ''}</div></article>`
       })
       .join('') + `<a class="lab-link" href="#home">WebGL / ${t(text.open)} ${icon('upRight')}</a>`

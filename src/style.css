@@ -176,7 +176,7 @@ h1 span {
   display: block;
   margin-top: 6%;
   font-size: min(2.3vw, 41px);
-  letter-spacing: 0.32em;
+  letter-spacing: 0.4em;
   font-weight: 540;
   text-transform: uppercase;
   color: var(--ice);
@@ -352,6 +352,9 @@ h1 span {
     font-size: 22px;
   }
   header.open nav {
+    max-height: calc(100dvh - 76px);
+    overflow: auto;
+    animation: reveal 0.35s var(--ease);
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -381,14 +384,14 @@ h1 span {
   }
   .intro {
     width: min(78vw, 400px);
-    margin: max(92px, 12svh) auto 0;
+    margin: max(96px, 13svh) auto 0;
     text-align: center;
   }
   h1 span {
     font-size: min(5.15vw, 27px);
     margin: 5% auto 0;
-    letter-spacing: 0.29em;
-    padding-left: 0.29em;
+    letter-spacing: 0.36em;
+    padding-left: 0.36em;
   }
   .intro p {
     font-size: 16px;
@@ -430,6 +433,11 @@ h1 span {
   .scroll span {
     width: 39px;
     height: 39px;
+  }
+}
+@media (max-width: 420px) {
+  #form {
+    display: none;
   }
 }
 @media (max-width: 370px) {

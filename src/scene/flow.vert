@@ -55,6 +55,6 @@ void main(){
  float coc=abs(pos.z)*1.5;
  gl_PointSize=max(1.,density*(1.22+flare*1.85+coc));
  vec3 color=mix(vec3(.32,.55,1.),vec3(.83,.92,1.),seed.y);
- float energy=(.29+flare*.55)/(1.+coc);
+ float energy=(.225+flare*.4)/(1.+coc);
  tint=vec4(color,energy*mix(.08,1.,smoothstep(.05,.45,opening))*(1.-smoothstep(.88,1.04,length(pos.xy))*opening));
 }

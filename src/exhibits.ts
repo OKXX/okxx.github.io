@@ -25,7 +25,7 @@ function gallery() {
 }
 function network() {
   $('#map').innerHTML =
-    `<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">${edges.map(([i, j]) => `<line x1="${tech[i].x}" y1="${tech[i].y}" x2="${tech[j].x}" y2="${tech[j].y}"/>`).join('')}</svg>` +
+    `<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><g stroke="#86baff42" stroke-width=".09" fill="none" transform="rotate(-19 50 50)"><ellipse cx="50" cy="50" rx="49" ry="31"/><ellipse cx="50" cy="50" rx="46" ry="27"/><ellipse cx="50" cy="50" rx="42" ry="41" stroke-dasharray=".5 1"/></g>${edges.map(([i, j]) => `<line x1="${tech[i].x}" y1="${tech[i].y}" x2="${tech[j].x}" y2="${tech[j].y}"/>`).join('')}</svg>` +
     tech.map((n) => `<button style="top:${n.y}%;left:${n.x}%">${n.name}</button>`).join('')
   const nodes = all('#map button')
   function select(i: number) {

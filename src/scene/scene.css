@@ -9,14 +9,15 @@
   inset: 0;
   background: url(/dust.webp) center / cover;
   mix-blend-mode: screen;
-  opacity: 0.85;
+  opacity: 0.58;
 }
 .object {
   position: absolute;
   top: 49%;
   left: 72%;
-  width: min(62vw, 108svh);
+  width: min(59vw, 102svh);
   aspect-ratio: 1;
+  mask-image: radial-gradient(closest-side, black 83%, transparent 100%);
   transform: translate(-50%, -50%);
   mix-blend-mode: screen;
 }
@@ -46,7 +47,7 @@
 .entering .plates {
   opacity: 0;
 }
-.entering .intro,
+.entering .intro > *,
 .entering header {
   animation: opening 1.65s both var(--ease);
 }
@@ -62,8 +63,8 @@
 }
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   .object {
-    top: 68%;
-    width: min(120vw, 56svh);
+    top: 67%;
+    width: min(111vw, 54svh);
     left: 50%;
   }
   #skip {
@@ -75,7 +76,7 @@
 }
 @media (max-height: 750px) and (orientation: portrait) {
   .object {
-    width: min(118vw, 400px);
+    width: min(108vw, 390px);
     top: 69%;
   }
 }

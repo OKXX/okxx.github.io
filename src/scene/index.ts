@@ -39,11 +39,12 @@ export function sculpture() {
     save('seen', '1')
   }
   if (!opening) {
+    document.addEventListener('pointerdown', finish, { once: true })
     skip.hidden = false
     document.body.classList.add('entering')
     skip.onclick = finish
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' || e.key === 'Tab') finish()
+      if (opening < 1 && (e.key === 'Escape' || e.key === 'Tab')) finish()
     })
     window.setTimeout(finish, 2450)
   }

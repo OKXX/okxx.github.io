@@ -11,14 +11,14 @@ import {
 } from 'three'
 import vertexShader from './flow.vert?raw'
 import fragmentShader from './flow.frag?raw'
-import { wordPath } from '../ui'
+import { wordPath } from '../brand'
 
 function sampleLogo() {
   const ctx = document.createElement('canvas').getContext('2d')!
-  ctx.canvas.width = 445
+  ctx.canvas.width = 473
   ctx.canvas.height = 100
   ctx.fill(new Path2D(wordPath), 'evenodd')
-  const pixels = ctx.getImageData(0, 0, 445, 100).data
+  const pixels = ctx.getImageData(0, 0, 473, 100).data
   const points: number[] = []
   for (let k = 3; k < pixels.length; k += 4) if (pixels[k]) points.push(k >> 2)
   return points
@@ -37,9 +37,9 @@ export function particles(canvas: HTMLCanvasElement, context: WebGL2RenderingCon
     seed[i * 3] = Math.random() * Math.PI * 2
     seed[i * 3 + 1] = Math.random()
     seed[i * 3 + 2] = Math.random()
-    const p = samples[i % samples.length]
-    logo[2 * i] = ((p % 445) - 222) / 340
-    logo[2 * i + 1] = (50 - Math.floor(p / 445)) / 340
+    const p = samples[Math.floor(Math.random() * samples.length)]
+    logo[2 * i] = ((p % 473) - 236) / 340
+    logo[2 * i + 1] = (50 - Math.floor(p / 473)) / 340
   }
   geometry.setAttribute('position', new BufferAttribute(seed, 3))
   geometry.setAttribute('seed', geometry.getAttribute('position'))
@@ -66,7 +66,9 @@ export function particles(canvas: HTMLCanvasElement, context: WebGL2RenderingCon
   mesh.frustumCulled = false
   scene.add(mesh)
   function resize() {
-    const dpr = Math.min(devicePixelRatio, mobile ? 1.2 : 1.6)
+    const compact = mobile || innerWidth <= 760
+    geometry.setDrawRange(0, compact ? 17500 : count)
+    const dpr = Math.min(devicePixelRatio, compact ? 1.2 : 1.6)
     const size = Math.min(1650, canvas.clientWidth * dpr)
     renderer.setSize(size, size, false)
     uniforms.density.value = Math.max(0.82, size / 960)
@@ -92,7 +94,7 @@ export function particles(canvas: HTMLCanvasElement, context: WebGL2RenderingCon
       uniforms.fromShape.value = from
       uniforms.toShape.value = to
       uniforms.morph.value = morph
-      mesh.rotation.set(-0.06 * y, 0.07 * x, time * 0.006)
+      mesh.rotation.set(-0.06 * y, 0.07 * x, Math.sin(time * 0.21) * -0.042)
       renderer.render(scene, camera)
     },
     dispose() {

@@ -1,0 +1,102 @@
+.cursor {
+  pointer-events: none;
+  position: fixed;
+  inset: -16px auto auto -16px;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #bedaff9c;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 20;
+}
+.cursor.show {
+  opacity: 1;
+}
+.gallery {
+  perspective: 950px;
+}
+#art > * {
+  animation: art-in 0.95s var(--ease);
+}
+#work,
+#light svg {
+  animation: reveal 0.6s var(--ease);
+}
+@keyframes art-in {
+  from {
+    opacity: 0;
+    transform: scale(1.15) rotate(-4deg);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+}
+@keyframes beat {
+  to {
+    transform: scaleY(0.35);
+  }
+}
+[aria-pressed='true'] .bars i {
+  animation: beat 0.57s infinite alternate;
+}
+.bars i:nth-child(2n) {
+  animation-delay: -0.32s;
+}
+.bars i:nth-child(3n) {
+  animation-delay: -0.12s;
+}
+body.violet {
+  --ice: #cfbaff;
+}
+.violet .object,
+.violet #art {
+  filter: hue-rotate(38deg);
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  width: min(90vw, 630px);
+  padding: 24px;
+  background: #060b13;
+  color: var(--ice);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  font: 14px/1.8 var(--mono);
+}
+dialog::backdrop {
+  background: #000b;
+  backdrop-filter: blur(8px);
+}
+dialog form,
+dialog label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+dialog input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  outline: none !important;
+  color: white;
+  caret-color: var(--ice);
+}
+dialog label:focus-within {
+  border-bottom: 1px solid var(--ice);
+}
+#log {
+  height: min(35svh, 300px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  color: #d0d5db;
+  margin-block: 1em;
+}

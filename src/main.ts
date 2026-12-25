@@ -4,6 +4,13 @@ import './style.css'
 import { copy as c, forms, navigation, profile as p } from './config'
 import { $, all, gitIcon, icon, mark, save, t, wordmark, zh } from './ui'
 
+import { sculpture } from './scene'
+import { exhibits } from './exhibits'
+import './interaction.css'
+import { motion } from './motion'
+import { sound } from './sound'
+import { terminal } from './terminal'
+
 document.documentElement.lang = zh ? 'zh-CN' : 'en'
 $('#app').innerHTML = `
 <header><a class="brand" href="#home" aria-label="OKXX">${mark}</a>
@@ -34,8 +41,11 @@ $('#app').innerHTML = `
 <div id="exhibits"></div>
 </main>`
 $('#language').onclick = () => {
-  save('lang', zh ? 'en' : 'zh')
-  location.reload()
+  const next = zh ? 'en' : 'zh'
+  save('lang', next)
+  const url = new URL(location.href)
+  url.searchParams.set('lang', next)
+  location.replace(url.href)
 }
 const menu = $('#menu')
 function setMenu(open: boolean) {
@@ -48,7 +58,8 @@ all('header a').forEach((a) => (a.onclick = () => setMenu(false)))
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') setMenu(false)
 })
-import { sculpture } from './scene'
 sculpture()
-import { exhibits } from './exhibits'
 exhibits()
+motion()
+sound()
+terminal()
